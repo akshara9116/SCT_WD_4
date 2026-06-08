@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    <header class="header glass header-bar">
+      <div class="logo">
+        <img src="logo.png" alt="To-Do" class="logo-img" />
+      </div>
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <section class="stats glass">
+      <div class="stat">
+        <span class="stat-label">Total Tasks</span>
+        <span class="stat-value" id="statTotal">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Completed</span>
+        <span class="stat-value success" id="statCompleted">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Pending</span>
+        <span class="stat-value warning" id="statPending">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Completion</span>
+        <span class="stat-value primary" id="statPercent">0%</span>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+    </section>
+
+    <section class="glass form-card">
+      <h2>Add a new task</h2>
+      <form id="taskForm" class="task-form" novalidate>
+        <div class="field full">
+          <label for="title">Task Name</label>
+          <input id="title" type="text" placeholder="e.g. Finish project report" maxlength="100" />
+        </div>
+        <div class="field full">
+          <label for="description">Description</label>
+          <textarea id="description" rows="2" placeholder="Add some details..." maxlength="500"></textarea>
+        </div>
+        <div class="field">
+          <label for="dueDate">Due Date</label>
+          <input id="dueDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="dueTime">Due Time</label>
+          <input id="dueTime" type="time" />
+        </div>
+        <div class="field">
+          <label for="priority">Priority</label>
+          <select id="priority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="repeat">Reminder</label>
+          <select id="repeat">
+            <option value="once" selected>Only once</option>
+            <option value="daily">Daily</option>
+            <option value="weekdays">Weekdays (Mon–Fri)</option>
+            <option value="weekends">Weekends (Sat–Sun)</option>
+            <option value="3xweek">3 days / week (Mon, Wed, Fri)</option>
+            <option value="2xweek">2 days / week (Tue, Thu)</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="general">📌 General</option>
+            <option value="fitness">💪 Fitness</option>
+            <option value="health">❤️ Health</option>
+            <option value="food">🍱 Food</option>
+            <option value="water">💧 Water Intake</option>
+            <option value="study">📚 Study</option>
+            <option value="meetings">📅 Meetings</option>
+          </select>
+        </div>
+        <div class="field actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">+ Add Task</button>
+          <button type="button" class="btn btn-ghost" id="notifyBtn">🔔 Enable Notifications</button>
+          <button type="button" class="btn btn-ghost hidden" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="controls glass">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="Search tasks by title..." />
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="pending">Pending</button>
+        <button class="chip" data-filter="completed">Completed</button>
+        <button class="chip" data-filter="cat:fitness">💪 Fitness</button>
+        <button class="chip" data-filter="cat:health">❤️ Health</button>
+        <button class="chip" data-filter="cat:food">🍱 Food</button>
+        <button class="chip" data-filter="cat:water">💧 Water</button>
+        <button class="chip" data-filter="cat:study">📚 Study</button>
+        <button class="chip" data-filter="cat:meetings">📅 Meetings</button>
+      </div>
+    </section>
+
+    <section class="lists">
+      <div>
+        <h3 class="section-title">Pending <span class="count" id="pendingCount">0</span></h3>
+        <div id="pendingList" class="task-list"></div>
+        <div id="pendingEmpty" class="empty hidden">No pending tasks. You're all caught up! 🎉</div>
+      </div>
+      <div>
+        <h3 class="section-title">Completed <span class="count" id="completedCount">0</span></h3>
+        <div id="completedList" class="task-list"></div>
+        <div id="completedEmpty" class="empty hidden">No completed tasks yet.</div>
+      </div>
+    </section>
+
+    <footer class="footer">Built with ❤ — TaskFlow</footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
